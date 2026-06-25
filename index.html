@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form 2307 Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">AdDU Form 2307 Helper</p>
+        <h1>Certificate of Creditable Tax Withheld Calculator</h1>
+      </div>
+      <p class="intro-copy">
+        Enter the receipt total, pick the transaction details, and get the Form 2307 values for Item 5, Item 6, and Item 7.
+      </p>
+    </section>
+
+    <section class="workspace" aria-label="Form 2307 calculator">
+      <form class="calculator" id="calculatorForm">
+        <div class="form-row">
+          <label for="totalAmount">Original total amount</label>
+          <div class="money-input">
+            <span>PHP</span>
+            <input id="totalAmount" name="totalAmount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div class="form-row">
+            <label for="transactionMonth">Transaction month</label>
+            <select id="transactionMonth" name="transactionMonth"></select>
+          </div>
+
+          <fieldset class="form-row">
+            <legend>Business registration</legend>
+            <div class="segmented" role="radiogroup" aria-label="Business registration">
+              <label>
+                <input type="radio" name="vatStatus" value="vat" checked>
+                <span>VAT</span>
+              </label>
+              <label>
+                <input type="radio" name="vatStatus" value="nonVat">
+                <span>Non-VAT</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-row">
+          <label for="expenseType">Expense type</label>
+          <select id="expenseType" name="expenseType"></select>
+        </div>
+      </form>
+
+      <aside class="results" aria-live="polite">
+        <div class="result-header">
+          <p class="eyebrow">Computed Results</p>
+          <span id="rateBadge">1%</span>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <span>Quarter</span>
+            <strong id="quarterResult">-</strong>
+          </div>
+          <div class="result-item">
+            <span>Month column</span>
+            <strong id="monthColumnResult">-</strong>
+          </div>
+          <div class="result-item">
+            <span>Item 5</span>
+            <strong id="item5Result">-</strong>
+          </div>
+          <div class="result-item">
+            <span>Item 6 Total</span>
+            <strong id="item6Result">-</strong>
+          </div>
+          <div class="result-item highlight">
+            <span>Item 7 Tax Withheld for the Quarter</span>
+            <strong id="item7Result">-</strong>
+          </div>
+        </div>
+
+        <div class="formula-note" id="formulaNote">
+          Enter a valid total amount to calculate the report values.
+        </div>
+      </aside>
+    </section>
+
+    <section class="reference" aria-label="Payer details reference">
+      <div>
+        <p class="eyebrow">Payer Details Reference</p>
+        <h2>Ateneo de Davao University</h2>
+      </div>
+      <dl>
+        <div>
+          <dt>Name</dt>
+          <dd>Ateneo de Davao University</dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>E. Jacinto St., Brgy. 32-D, Davao City, Davao del Sur</dd>
+        </div>
+        <div>
+          <dt>TIN</dt>
+          <dd>001-921-709-000</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
