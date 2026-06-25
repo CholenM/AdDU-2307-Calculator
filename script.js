@@ -47,7 +47,6 @@ const rateBadge = document.querySelector("#rateBadge");
 const quarterResult = document.querySelector("#quarterResult");
 const monthColumnResult = document.querySelector("#monthColumnResult");
 const item5Result = document.querySelector("#item5Result");
-const item6Result = document.querySelector("#item6Result");
 const item7Result = document.querySelector("#item7Result");
 const formulaNote = document.querySelector("#formulaNote");
 
@@ -100,17 +99,16 @@ function getMonthColumn(monthIndex) {
 
 function getFormulaText(vatStatus, rate) {
   if (vatStatus === "vat") {
-    return `VAT formula: Item 7 = original total / 1.12 x ${formatRate(rate)}. Item 5 = original total - Item 7. Item 6 copies Item 5.`;
+    return `Formula: original total / 1.12 x ${formatRate(rate)}`;
   }
 
-  return `Non-VAT formula: Item 7 = original total x ${formatRate(rate)}. Item 5 = original total - Item 7. Item 6 copies Item 5.`;
+  return `Formula: original total x ${formatRate(rate)}`;
 }
 
 function clearResults(message) {
   quarterResult.textContent = "-";
   monthColumnResult.textContent = "-";
   item5Result.textContent = "-";
-  item6Result.textContent = "-";
   item7Result.textContent = "-";
   formulaNote.textContent = message;
 }
@@ -136,7 +134,6 @@ function calculate() {
   quarterResult.textContent = `Q${quarter}`;
   monthColumnResult.textContent = getMonthColumn(monthIndex);
   item5Result.textContent = pesos.format(item5);
-  item6Result.textContent = pesos.format(item5);
   item7Result.textContent = pesos.format(item7);
   formulaNote.textContent = getFormulaText(vatStatus, rate);
 }
